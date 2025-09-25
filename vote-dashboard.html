@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Vote Dashboard - Sample Voting System</title>
+<meta name="description" content="">
+<meta name="author" content="">
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<!-- Original CSS Files -->
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/animate.css">
+<link rel="stylesheet" href="css/font-awesome.min.css">
+<link rel="stylesheet" href="css/owl.theme.css">
+<link rel="stylesheet" href="css/owl.carousel.css">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Google Font -->
+<link href='https://fonts.googleapis.com/css?family=Poppins:400,500,600' rel='stylesheet' type='text/css'>
+
+<style>
+
+/* Voting Dashboard Styles */
+.voting-section {
+    padding-top: 120px;
+    padding-bottom: 80px;
+    min-height: 100vh;
+}
+
+.participant-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.participant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.participant-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.participant-card h4 {
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.participant-card h6 {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.participant-card p {
+    color: #707070;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.vote-count {
+    font-size: 18px;
+    font-weight: 600;
+    color: #f2545f;
+    margin-bottom: 15px;
+}
+
+.vote-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.vote-input {
+    width: 80px;
+    text-align: center;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    padding: 8px;
+    font-weight: 600;
+}
+
+.btn-vote {
+    background: #f2545f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-vote:hover {
+    background: #222;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-quantity {
+    background: #222;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-quantity:hover {
+    background: #f2545f;
+    color: white;
+}
+
+.cart-summary {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+    width: 300px;
+    background: white;
+    border: 2px solid #f2545f;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    z-index: 1000;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-total {
+    font-size: 20px;
+    font-weight: 600;
+    color: #f2545f;
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #f2545f;
+}
+
+.btn-checkout {
+    width: 100%;
+    background: #f2545f;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: 600;
+    margin-top: 15px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.btn-checkout:hover {
+    background: #222;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.payment-modal .modal-content {
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.payment-option {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.payment-option:hover, .payment-option.active {
+    border-color: #f2545f;
+    background: #f9f9f9;
+}
+
+.payment-option input[type="radio"] {
+    margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+    .cart-summary {
+        position: static;
+        width: 100%;
+        margin-bottom: 30px;
+    }
+    
+    .voting-section {
+        padding-top: 100px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div class="navbar navbar-fixed-top custom-navbar" role="navigation">
+    <div class="container">
+        <div class="navbar-header">
+            <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="icon icon-bar"></span>
+                <span class="icon icon-bar"></span>
+                <span class="icon icon-bar"></span>
+            </button>
+            <a href="index.html" class="navbar-brand">SAMPLE</a>
+        </div>
+        <div class="collapse navbar-collapse">
+            <ul class="nav navbar-nav navbar-right">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#" class="active">Vote Dashboard</a></li>
+                <li><a href="participant.html">Participant Login</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Voting Section -->
+<section class="voting-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title">
+                    <h2>Cast Your Vote</h2>
+                    <p>Select your favorite participants and vote for them. Each vote costs ₦100. You can vote multiple times!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Summary (Desktop) -->
+        <div class="cart-summary hidden-xs hidden-sm" id="cartSummary">
+            <h4><i class="fa fa-shopping-cart"></i> Voting Cart</h4>
+            <div id="cartItems">
+                <p class="text-center text-muted">No votes selected</p>
+            </div>
+            <div class="cart-total" id="cartTotal">Total: ₦0</div>
+            <button class="btn btn-checkout" onclick="checkout()" disabled id="checkoutBtn">
+                <i class="fa fa-credit-card"></i> Proceed to Payment
+            </button>
+        </div>
+
+        <!-- Mobile Cart Summary -->
+        <div class="row visible-xs visible-sm">
+            <div class="col-xs-12">
+                <div class="cart-summary" id="mobileCartSummary">
+                    <h4><i class="fa fa-shopping-cart"></i> Voting Cart</h4>
+                    <div id="mobileCartItems">
+                        <p class="text-center text-muted">No votes selected</p>
+                    </div>
+                    <div class="cart-total" id="mobileCartTotal">Total: ₦0</div>
+                    <button class="btn btn-checkout" onclick="checkout()" disabled id="mobileCheckoutBtn">
+                        <i class="fa fa-credit-card"></i> Proceed to Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Participants Grid -->
+        <div class="row">
+            <!-- Participant 1 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="participant-card">
+                    <img src="images/speaker1.jpg" alt="David Olaoye">
+                    <h4>DAVID Olaoye</h4>
+                    <h6>Best Singer of the Year</h6>
+                    <p>Powerful voice and emotional performances that inspire audiences worldwide.</p>
+                    <div class="vote-count">Current Votes: <span id="votes-1">47</span></div>
+                    <div class="vote-controls">
+                        <button class="btn-quantity" onclick="changeQuantity(1, -1)">-</button>
+                        <input type="number" class="vote-input" id="quantity-1" value="1" min="1" max="100">
+                        <button class="btn-quantity" onclick="changeQuantity(1, 1)">+</button>
+                    </div>
+                    <button class="btn btn-vote" onclick="addToCart(1, 'DAVID Olaoye', 'Best Singer')">
+                        <i class="fa fa-heart"></i> Vote Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Participant 2 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="participant-card">
+                    <img src="images/speaker1.jpg" alt="Sarah Johnson">
+                    <h4>SARAH Johnson</h4>
+                    <h6>Best Dancer of the Year</h6>
+                    <p>Graceful movements and captivating performances that mesmerize every audience.</p>
+                    <div class="vote-count">Current Votes: <span id="votes-2">32</span></div>
+                    <div class="vote-controls">
+                        <button class="btn-quantity" onclick="changeQuantity(2, -1)">-</button>
+                        <input type="number" class="vote-input" id="quantity-2" value="1" min="1" max="100">
+                        <button class="btn-quantity" onclick="changeQuantity(2, 1)">+</button>
+                    </div>
+                    <button class="btn btn-vote" onclick="addToCart(2, 'SARAH Johnson', 'Best Dancer')">
+                        <i class="fa fa-heart"></i> Vote Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Participant 3 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="participant-card">
+                    <img src="images/speaker1.jpg" alt="Michael Brown">
+                    <h4>MICHAEL Brown</h4>
+                    <h6>Best Actor of the Year</h6>
+                    <p>Versatile acting skills and compelling performances in various dramatic roles.</p>
+                    <div class="vote-count">Current Votes: <span id="votes-3">28</span></div>
+                    <div class="vote-controls">
+                        <button class="btn-quantity" onclick="changeQuantity(3, -1)">-</button>
+                        <input type="number" class="vote-input" id="quantity-3" value="1" min="1" max="100">
+                        <button class="btn-quantity" onclick="changeQuantity(3, 1)">+</button>
+                    </div>
+                    <button class="btn btn-vote" onclick="addToCart(3, 'MICHAEL Brown', 'Best Actor')">
+                        <i class="fa fa-heart"></i> Vote Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Participant 4 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="participant-card">
+                    <img src="images/speaker1.jpg" alt="Emma Wilson">
+                    <h4>EMMA Wilson</h4>
+                    <h6>Best Poet of the Year</h6>
+                    <p>Beautiful wordsmith with profound verses that touch hearts and inspire souls.</p>
+                    <div class="vote-count">Current Votes: <span id="votes-4">19</span></div>
+                    <div class="vote-controls">
+                        <button class="btn-quantity" onclick="changeQuantity(4, -1)">-</button>
+                        <input type="number" class="vote-input" id="quantity-4" value="1" min="1" max="100">
+                        <button class="btn-quantity" onclick="changeQuantity(4, 1)">+</button>
+                    </div>
+                    <button class="btn btn-vote" onclick="addToCart(4, 'EMMA Wilson', 'Best Poet')">
+                        <i class="fa fa-heart"></i> Vote Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Participant 5 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="participant-card">
+                    <img src="images/speaker1.jpg" alt="James Davis">
+                    <h4>JAMES Davis</h4>
+                    <h6>Best Comedian of the Year</h6>
+                    <p>Hilarious storyteller who brings joy and laughter to audiences everywhere.</p>
+                    <div class="vote-count">Current Votes: <span id="votes-5">35</span></div>
+                    <div class="vote-controls">
+                        <button class="btn-quantity" onclick="changeQuantity(5, -1)">-</button>
+                        <input type="number" class="vote-input" id="quantity-5" value="1" min="1" max="100">
+                        <button class="btn-quantity" onclick="changeQuantity(5, 1)">+</button>
+                    </div>
+                    <button class="btn btn-vote" onclick="addToCart(5, 'JAMES Davis', 'Best Comedian')">
+                        <i class="fa fa-heart"></i> Vote Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Participant 6 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="participant-card">
+                    <img src="images/speaker1.jpg" alt="Lisa Garcia">
+                    <h4>LISA Garcia</h4>
+                    <h6>Best Artist of the Year</h6>
+                    <p>Creative visual artist with stunning paintings that capture life's beautiful moments.</p>
+                    <div class="vote-count">Current Votes: <span id="votes-6">41</span></div>
+                    <div class="vote-controls">
+                        <button class="btn-quantity" onclick="changeQuantity(6, -1)">-</button>
+                        <input type="number" class="vote-input" id="quantity-6" value="1" min="1" max="100">
+                        <button class="btn-quantity" onclick="changeQuantity(6, 1)">+</button>
+                    </div>
+                    <button class="btn btn-vote" onclick="addToCart(6, 'LISA Garcia', 'Best Artist')">
+                        <i class="fa fa-heart"></i> Vote Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Modal -->
+<div class="modal fade payment-modal" id="paymentModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                <h4 class="modal-title"><i class="fa fa-credit-card"></i> Complete Your Payment</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Order Summary</h5>
+                        <div id="orderSummary"></div>
+                        <hr>
+                        <div class="cart-total" id="finalTotal"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Payment Method</h5>
+                        <div class="payment-option active" onclick="selectPayment('card')">
+                            <input type="radio" name="payment" value="card" checked>
+                            <i class="fa fa-credit-card"></i> Credit/Debit Card
+                        </div>
+                        <div class="payment-option" onclick="selectPayment('transfer')">
+                            <input type="radio" name="payment" value="transfer">
+                            <i class="fa fa-bank"></i> Bank Transfer
+                        </div>
+                        
+                        <div id="cardForm" class="payment-form">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" class="form-control" placeholder="1234 5678 9012 3456">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>Expiry Date</label>
+                                    <input type="text" class="form-control" placeholder="MM/YY">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>CVV</label>
+                                    <input type="text" class="form-control" placeholder="123">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" class="form-control" placeholder="John Doe">
+                            </div>
+                        </div>
+                        
+                        <div id="transferForm" class="payment-form" style="display: none;">
+                            <p><strong>Bank Details:</strong></p>
+                            <p>Bank: Sample Bank<br>
+                            Account: 1234567890<br>
+                            Account Name: Sample Voting System</p>
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" class="form-control" placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="text" class="form-control" placeholder="Enter your phone">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-vote" onclick="processPayment()">
+                    <i class="fa fa-check"></i> Complete Payment
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Original JS Files -->
+<script src="js/jquery.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.parallax.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+<script src="js/smoothscroll.js"></script>
+<script src="js/wow.min.js"></script>
+<script src="js/custom.js"></script>
+
+<script>
+let cart = {};
+let total = 0;
+
+function changeQuantity(participantId, change) {
+    const input = document.getElementById(`quantity-${participantId}`);
+    let currentValue = parseInt(input.value);
+    let newValue = currentValue + change;
+    
+    if (newValue >= 1 && newValue <= 100) {
+        input.value = newValue;
+    }
+}
+
+function addToCart(participantId, name, category) {
+    const quantity = parseInt(document.getElementById(`quantity-${participantId}`).value);
+    const participantKey = `participant-${participantId}`;
+    
+    if (cart[participantKey]) {
+        cart[participantKey].quantity += quantity;
+    } else {
+        cart[participantKey] = {
+            id: participantId,
+            name: name,
+            category: category,
+            quantity: quantity,
+            pricePerVote: 100
+        };
+    }
+    
+    updateCartDisplay();
+    
+    // Add visual feedback
+    const button = event.target;
+    const originalText = button.innerHTML;
+    button.innerHTML = '<i class="fa fa-check"></i> Added!';
+    button.style.background = '#5cb85c';
+    
+    setTimeout(() => {
+        button.innerHTML = originalText;
+        button.style.background = '#f2545f';
+    }, 1500);
+}
+
+function removeFromCart(participantKey) {
+    delete cart[participantKey];
+    updateCartDisplay();
+}
+
+function updateCartDisplay() {
+    const cartItems = document.getElementById('cartItems');
+    const mobileCartItems = document.getElementById('mobileCartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const mobileCartTotal = document.getElementById('mobileCartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const mobileCheckoutBtn = document.getElementById('mobileCheckoutBtn');
+    
+    let cartHTML = '';
+    total = 0;
+    
+    if (Object.keys(cart).length === 0) {
+        cartHTML = '<p class="text-center text-muted">No votes selected</p>';
+        checkoutBtn.disabled = true;
+        mobileCheckoutBtn.disabled = true;
+    } else {
+        for (let key in cart) {
+            const item = cart[key];
+            const itemTotal = item.quantity * item.pricePerVote;
+            total += itemTotal;
+            
+            cartHTML += `
+                <div class="cart-item">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small>${item.quantity} votes × ₦${item.pricePerVote}</small>
+                    </div>
+                    <div>
+                        <span>₦${itemTotal}</span>
+                        <button class="btn btn-xs btn-danger" onclick="removeFromCart('${key}')" style="margin-left: 5px;">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        checkoutBtn.disabled = false;
+        mobileCheckoutBtn.disabled = false;
+    }
+    
+    cartItems.innerHTML = cartHTML;
+    mobileCartItems.innerHTML = cartHTML;
+    cartTotal.innerHTML = `Total: ₦${total}`;
+    mobileCartTotal.innerHTML = `Total: ₦${total}`;
+}
+
+function checkout() {
+    let orderSummary = '';
+    for (let key in cart) {
+        const item = cart[key];
+        const itemTotal = item.quantity * item.pricePerVote;
+        orderSummary += `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <div>
+                    <strong>${item.name}</strong><br>
+                    <small>${item.quantity} votes × ₦${item.pricePerVote}</small>
+                </div>
+                <div>₦${itemTotal}</div>
+            </div>
+        `;
+    }
+    
+    document.getElementById('orderSummary').innerHTML = orderSummary;
+    document.getElementById('finalTotal').innerHTML = `Total: ₦${total}`;
+    $('#paymentModal').modal('show');
+}
+
+function selectPayment(method) {
+    document.querySelectorAll('.payment-option').forEach(option => {
+        option.classList.remove('active');
+    });
+    event.currentTarget.classList.add('active');
+    
+    const cardForm = document.getElementById('cardForm');
+    const transferForm = document.getElementById('transferForm');
+    
+    if (method === 'card') {
+        cardForm.style.display = 'block';
+        transferForm.style.display = 'none';
+    } else {
+        cardForm.style.display = 'none';
+        transferForm.style.display = 'block';
+    }
+    
+    document.querySelector(`input[value="${method}"]`).checked = true;
+}
+
+function processPayment() {
+    // Simulate payment processing
+    const button = event.target;
+    const originalText = button.innerHTML;
+    
+    button.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Processing...';
+    button.disabled = true;
+    
+    setTimeout(() => {
+        $('#paymentModal').modal('hide');
+        
+        // Show success message
+        alert(`Payment successful! ₦${total} has been charged for your votes. Thank you for participating!`);
+        
+        // Update vote counts (simulate)
+        for (let key in cart) {
+            const item = cart[key];
+            const currentVotes = document.getElementById(`votes-${item.id}`);
+            const newVoteCount = parseInt(currentVotes.textContent) + item.quantity;
+            currentVotes.textContent = newVoteCount;
+        }
+        
+        // Reset cart
+        cart = {};
+        total = 0;
+        updateCartDisplay();
+        
+        // Reset button
+        button.innerHTML = originalText;
+        button.disabled = false;
+    }, 3000);
+}
+
+// Auto-update quantity inputs
+document.addEventListener('input', function(e) {
+    if (e.target.classList.contains('vote-input')) {
+        let value = parseInt(e.target.value);
+        if (value < 1) e.target.value = 1;
+        if (value > 100) e.target.value = 100;
+    }
+});
+</script>
+
+</body>
+</html>

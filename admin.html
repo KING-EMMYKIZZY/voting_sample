@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Admin Dashboard - Sample Voting System</title>
+<meta name="description" content="">
+<meta name="author" content="">
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<!-- Original CSS Files -->
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/animate.css">
+<link rel="stylesheet" href="css/font-awesome.min.css">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Google Font -->
+<link href='https://fonts.googleapis.com/css?family=Poppins:400,500,600' rel='stylesheet' type='text/css'>
+
+<style>
+/* Admin Dashboard Styles */
+.admin-section {
+    padding-top: 120px;
+    padding-bottom: 80px;
+    min-height: 100vh;
+    background: #f8f9fa;
+}
+
+.admin-header {
+    background: linear-gradient(135deg, #222 0%, #444 100%);
+    color: white;
+    padding: 30px 0;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.admin-nav {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.admin-nav .nav-pills > li > a {
+    color: #666;
+    font-weight: 600;
+    margin-right: 10px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.admin-nav .nav-pills > li.active > a,
+.admin-nav .nav-pills > li > a:hover {
+    background: #f2545f;
+    color: white;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.stats-card {
+    text-align: center;
+    padding: 20px;
+}
+
+.stats-card .stats-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: #f2545f;
+    display: block;
+}
+
+.stats-card .stats-label {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stats-card .stats-icon {
+    font-size: 48px;
+    color: #f2545f;
+    margin-bottom: 15px;
+}
+
+.participant-table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.participant-table table {
+    margin-bottom: 0;
+}
+
+.participant-table .table > thead > tr > th {
+    background: #222;
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 20px;
+}
+
+.participant-table .table > tbody > tr > td {
+    padding: 15px 20px;
+    vertical-align: middle;
+    border-color: #eee;
+}
+
+.participant-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.btn-action {
+    padding: 8px 12px;
+    margin: 0 5px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-edit {
+    background: #28a745;
+    color: white;
+    border: none;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+    border: none;
+}
+
+.btn-toggle {
+    background: #ffc107;
+    color: #222;
+    border: none;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-inactive {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.vote-analytics {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.progress-custom {
+    height: 25px;
+    background: #f0f0f0;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-bar-custom {
+    background: linear-gradient(90deg, #f2545f 0%, #ff6b75 100%);
+    height: 100%;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 12px;
+    transition: width 0.6s ease;
+}
+
+.quick-actions {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.action-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.action-btn-primary {
+    background: #f2545f;
+    color: white;
+}
+
+.action-btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.action-btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.recent-activity {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    height: 400px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f2545f;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 16px;
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-time {
+    font-size: 12px;
+    color: #999;
+}
+
+.modal-content {
+    border-radius: 15px;
+}
+
+.form-control-custom {
+    border: 2px solid #eee;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-weight: 500;
+}
+
+.form-control-custom:focus {
+    border-color: #f2545f;
+    box-shadow: none;
+}
+
+@media (max-width: 768px) {
+    .admin-section {
+        padding-top: 100px;
+    }
+    
+    .stats-card {
+        margin-bottom: 20px;
+    }
+    
+    .participant-table {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div class="navbar navbar-fixed-top custom-navbar" role="navigation">
+    <div class="container">
+        <div class="navbar-header">
+            <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="icon icon-bar"></span>
+                <span class="icon icon-bar"></span>
+                <span class="icon icon-bar"></span>
+            </button>
+            <a href="index.html" class="navbar-brand">SAMPLE</a>
+        </div>
+        <div class="collapse navbar-collapse">
+            <ul class="nav navbar-nav navbar-right">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="vote-dashboard.html">Vote Dashboard</a></li>
+                <li><a href="#" class="active">Admin Panel</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Dashboard Section -->
+<section class="admin-section">
+    <div class="container">
+        
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <h1><i class="fa fa-dashboard"></i> Admin Dashboard</h1>
+            <p>Manage participants, monitor votes, and oversee the voting system</p>
+        </div>
+
+        <!-- Admin Navigation -->
+        <div class="admin-nav">
+            <ul class="nav nav-pills">
+                <li class="active"><a href="#dashboard" data-toggle="pill"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+                <li><a href="#participants" data-toggle="pill"><i class="fa fa-users"></i> Participants</a></li>
+                <li><a href="#votes" data-toggle="pill"><i class="fa fa-bar-chart"></i> Vote Analytics</a></li>
+                <li><a href="#payments" data-toggle="pill"><i class="fa fa-credit-card"></i> Payments</a></li>
+                <li><a href="#settings" data-toggle="pill"><i class="fa fa-cog"></i> Settings</a></li>
+            </ul>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            
+            <!-- Dashboard Tab -->
+            <div class="tab-pane active" id="dashboard">
+                <div class="row">
+                    
+                    <!-- Stats Cards -->
+                    <div class="col-md-3 col-sm-6">
+                        <div class="dashboard-card stats-card">
+                            <div class="stats-icon"><i class="fa fa-users"></i></div>
+                            <span class="stats-number" id="totalParticipants">12</span>
+                            <div class="stats-label">Total Participants</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6">
+                        <div class="dashboard-card stats-card">
+                            <div class="stats-icon"><i class="fa fa-heart"></i></div>
+                            <span class="stats-number" id="totalVotes">1,247</span>
+                            <div class="stats-label">Total Votes</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6">
+                        <div class="dashboard-card stats-card">
+                            <div class="stats-icon"><i class="fa fa-money"></i></div>
+                            <span class="stats-number" id="totalRevenue">₦124,700</span>
+                            <div class="stats-label">Total Revenue</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6">
+                        <div class="dashboard-card stats-card">
+                            <div class="stats-icon"><i class="fa fa-clock-o"></i></div>
+                            <span class="stats-number" id="votesToday">43</span>
+                            <div class="stats-label">Votes Today</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Quick Actions -->
+                    <div class="col-md-3">
+                        <div class="quick-actions">
+                            <h4><i class="fa fa-bolt"></i> Quick Actions</h4>
+                            <button class="action-btn action-btn-primary" onclick="addParticipant()">
+                                <i class="fa fa-plus"></i> Add Participant
+                            </button>
+                            <button class="action-btn action-btn-secondary" onclick="exportData()">
+                                <i class="fa fa-download"></i> Export Data
+                            </button>
+                            <button class="action-btn action-btn-success" onclick="resetVotes()">
+                                <i class="fa fa-refresh"></i> Reset Contest
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="col-md-5">
+                        <div class="recent-activity">
+                            <h4><i class="fa fa-activity"></i> Recent Activity</h4>
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fa fa-heart"></i></div>
+                                <div class="activity-content">
+                                    <strong>New vote received</strong>
+                                    <div class="activity-time">2 minutes ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fa fa-user"></i></div>
+                                <div class="activity-content">
+                                    <strong>Participant registered</strong>
+                                    <div class="activity-time">15 minutes ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fa fa-money"></i></div>
+                                <div class="activity-content">
+                                    <strong>Payment processed: ₦500</strong>
+                                    <div class="activity-time">32 minutes ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fa fa-heart"></i></div>
+                                <div class="activity-content">
+                                    <strong>Multiple votes received</strong>
+                                    <div class="activity-time">1 hour ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fa fa-cog"></i></div>
+                                <div class="activity-content">
+                                    <strong>System settings updated</strong>
+                                    <div class="activity-time">2 hours ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Performers -->
+                    <div class="col-md-4">
+                        <div class="vote-analytics">
+                            <h4><i class="fa fa-trophy"></i> Top Performers</h4>
+                            
+                            <div class="performer-item">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span><strong>DAVID Olaoye</strong></span>
+                                    <span>47 votes</span>
+                                </div>
+                                <div class="progress-custom">
+                                    <div class="progress-bar-custom" style="width: 85%;">85%</div>
+                                </div>
+                            </div>
+
+                            <div class="performer-item">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span><strong>LISA Garcia</strong></span>
+                                    <span>41 votes</span>
+                                </div>
+                                <div class="progress-custom">
+                                    <div class="progress-bar-custom" style="width: 74%;">74%</div>
+                                </div>
+                            </div>
+
+                            <div class="performer-item">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span><strong>JAMES Davis</strong></span>
+                                    <span>35 votes</span>
+                                </div>
+                                <div class="progress-custom">
+                                    <div class="progress-bar-custom" style="width: 63%;">63%</div>
+                                </div>
+                            </div>
+
+                            <div class="performer-item">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span><strong>SARAH Johnson</strong></span>
+                                    <span>32 votes</span>
+                                </div>
+                                <div class="progress-custom">
+                                    <div class="progress-bar-custom" style="width: 58%;">58%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Participants Tab -->
+            <div class="tab-pane" id="participants">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="dashboard-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                                <h3><i class="fa fa-users"></i> Manage Participants</h3>
+                                <button class="btn btn-primary" onclick="addParticipant()">
+                                    <i class="fa fa-plus"></i> Add New Participant
+                                </button>
+                            </div>
+
+                            <div class="participant-table">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Photo</th>
+                                            <th>Name</th>
+                                            <th>Category</th>
+                                            <th>Votes</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="participantsList">
+                                        <tr>
+                                            <td><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="David" class="participant-avatar"></td>
+                                            <td><strong>DAVID Olaoye</strong></td>
+                                            <td>Best Singer</td>
+                                            <td><span class="badge" style="background: #f2545f; color: white;">47 votes</span></td>
+                                            <td><span class="status-badge status-active">Active</span></td>
+                                            <td>
+                                                <button class="btn-action btn-edit" onclick="editParticipant(1)"><i class="fa fa-edit"></i></button>
+                                                <button class="btn-action btn-toggle" onclick="toggleParticipant(1)"><i class="fa fa-eye"></i></button>
+                                                <button class="btn-action btn-delete" onclick="deleteParticipant(1)"><i class="fa fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><img src="https://images.unsplash.com/photo-1494790108755-2616b612b37c?w=50&h=50&fit=crop&crop=face" alt="Sarah" class="participant-avatar"></td>
+                                            <td><strong>SARAH Johnson</strong></td>
+                                            <td>Best Dancer</td>
+                                            <td><span class="badge" style="background: #f2545f; color: white;">32 votes</span></td>
+                                            <td><span class="status-badge status-active">Active</span></td>
+                                            <td>
+                                                <button class="btn-action btn-edit" onclick="editParticipant(2)"><i class="fa fa-edit"></i></button>
+                                                <button class="btn-action btn-toggle" onclick="toggleParticipant(2)"><i class="fa fa-eye"></i></button>
+                                                <button class="btn-action btn-delete" onclick="deleteParticipant(2)"><i class="fa fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" alt="Michael" class="participant-avatar"></td>
+                                            <td><strong>MICHAEL Brown</strong></td>
+                                            <td>Best Actor</td>
+                                            <td><span class="badge" style="background: #f2545f; color: white;">28 votes</span></td>
+                                            <td><span class="status-badge status-inactive">Inactive</span></td>
+                                            <td>
+                                                <button class="btn-action btn-edit" onclick="editParticipant(3)"><i class="fa fa-edit"></i></button>
+                                                <button class="btn-action btn-toggle" onclick="toggleParticipant(3)"><i class="fa fa-eye-slash"></i></button>
+                                                <button class="btn-action btn-delete" onclick="deleteParticipant(3)"><i class="fa fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vote Analytics Tab -->
+            <div class="tab-pane" id="votes">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="dashboard-card">
+                            <h3><i class="fa fa-bar-chart"></i> Vote Analytics</h3>
+                            <p>Detailed voting statistics and trends</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4>Vote Distribution</h4>
+                                    <canvas id="voteChart" width="400" height="300"></canvas>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <h4>Voting Timeline</h4>
+                                    <canvas id="timelineChart" width="400" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-pane" id="settings">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="dashboard-card">
+                            <h3><i class="fa fa-cog"></i> System Settings</h3>
+                            
+                            <form id="settingsForm">
+                                <div class="form-group">
+                                    <label>Vote Price (₦)</label>
+                                    <input type="number" class="form-control form-control-custom" value="100">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Contest Title</label>
+                                    <input type="text" class="form-control form-control-custom" value="Sample Voting Contest 2025">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Contest Description</label>
+                                    <textarea class="form-control form-control-custom" rows="3">A platform for showcasing talents and gaining recognition through public support.</textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" checked> Allow multiple votes per user
+                                    </label>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" checked> Enable real-time updates
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Save Settings</button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h4><i class="fa fa-info-circle"></i> System Info</h4>
+                            <div style="margin-top: 20px;">
+                                <p><strong>Version:</strong> 1.0.0</p>
+                                <p><strong>Last Backup:</strong> 2025-09-25</p>
+                                <p><strong>Database Size:</strong> 2.3 MB</p>
+                                <p><strong>Active Users:</strong> 156</p>
+                            </div>
+                            
+                            <div style="margin-top: 30px;">
+                                <button class="btn btn-success btn-block">Backup Data</button>
+                                <button class="btn btn-warning btn-block">Maintenance Mode</button>
+                                <button class="btn btn-danger btn-block">Reset System</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add/Edit Participant Modal -->
+<div class="modal fade" id="participantModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                <h4 class="modal-title">Add New Participant</h4>
+            </div>
+            <div class="modal-body">
+                <form id="participantForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-control form-control-custom" id="participantName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select class="form-control form-control-custom" id="participantCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Best Singer">Best Singer</option>
+                            <option value="Best Dancer">Best Dancer</option>
+                            <option value="Best Actor">Best Actor</option>
+                            <option value="Best Poet">Best Poet</option>
+                            <option value="Best Comedian">Best Comedian</option>
+                            <option value="Best Artist">Best Artist</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="form-control form-control-custom" id="participantDescription" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Photo URL</label>
+                        <input type="url" class="form-control form-control-custom" id="participantPhoto">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveParticipant()">Save Participant</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Original JS Files -->
+<script src="js/jquery.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/wow.min.js"></script>
+
+<script>
+// Admin Dashboard JavaScript
+
+function addParticipant() {
+    document.getElementById('participantForm').reset();
+    document.querySelector('#participantModal .modal-title').textContent = 'Add New Participant';
+    $('#participantModal').modal('show');
+}
+
+function editParticipant(id) {
+    // Populate form with existing data (in real app, fetch from database)
+    document.querySelector('#participantModal .modal-title').textContent = 'Edit Participant';
+    $('#participantModal').modal('show');
+}
+
+function saveParticipant() {
+    const form = document.getElementById('participantForm');
+    if (form.checkValidity()) {
+        // In real app, send data to server
+        alert('Participant saved successfully!');
+        $('#participantModal').modal('hide');
+        // Refresh participants list
+        loadParticipants();
+    } else {
+        form.reportValidity();
+    }
+}
+
+function deleteParticipant(id) {
+    if (confirm('Are you sure you want to delete this participant?')) {
+        // In real app, send delete request to server
+        alert('Participant deleted successfully!');
+        loadParticipants();
+    }
+}
+
+function toggleParticipant(id) {
+    // In real app, toggle participant status
+    alert('Participant status toggled!');
+    loadParticipants();
+}
+
+function loadParticipants() {
+    // In real app, fetch participants from server
+    // Update the participants table
+}
+
+function exportData() {
+    // In real app, generate and download CSV/Excel file
+    alert('Data export started! You will receive a download link shortly.');
+}
+
+function resetVotes() {
+    if (confirm('Are you sure you want to reset all votes? This action cannot be undone.')) {
+        if (confirm('This will permanently delete all voting data. Continue?')) {
+            // In real app, reset all votes
+            alert('All votes have been reset successfully!');
+            location.reload();
+        }
+    }
+}
+
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        // In real app, clear session and redirect
+        window.location.href = 'index.html';
+    }
+}
+
+// Auto-update stats every 30 seconds
+setInterval(function() {
+    updateStats();
+}, 30000);
+
+function updateStats() {
+    // In real app, fetch latest stats from server
+    // Simulate real-time updates
+    const currentVotes = parseInt(document.getElementById('totalVotes').textContent.replace(',', ''));
+    const newVotes = currentVotes + Math.floor(Math.random() * 5);
+    document.getElementById('totalVotes').textContent = newVotes.toLocaleString();
+    
+    const todayVotes = parseInt(document.getElementById('votesToday').textContent);
+    document.getElementById('votesToday').textContent = todayVotes + Math.floor(Math.random() * 3);
+    
+    // Update revenue
+    const revenue = newVotes * 100;
+    document.getElementById('totalRevenue').textContent = '₦' + revenue.toLocaleString();
+}
+
+// Settings form handler
+document.getElementById('settingsForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Settings saved successfully!');
+});
+
+// Initialize dashboard
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-refresh stats
+    updateStats();
+    
+    // Add some animation to stats cards
+    const statsNumbers = document.querySelectorAll('.stats-number');
+    statsNumbers.forEach(function(stat, index) {
+        setTimeout(function() {
+            stat.style.transform = 'scale(1.1)';
+            setTimeout(function() {
+                stat.style.transform = 'scale(1)';
+            }, 200);
+        }, index * 100);
+    });
+});
+
+// Real-time activity simulation
+function addActivity(icon, message) {
+    const activityList = document.querySelector('.recent-activity');
+    const newActivity = document.createElement('div');
+    newActivity.className = 'activity-item';
+    newActivity.innerHTML = `
+        <div class="activity-icon"><i class="fa fa-${icon}"></i></div>
+        <div class="activity-content">
+            <strong>${message}</strong>
+            <div class="activity-time">Just now</div>
+        </div>
+    `;
+    
+    const firstActivity = activityList.querySelector('.activity-item');
+    if (firstActivity) {
+        activityList.insertBefore(newActivity, firstActivity);
+    }
+    
+    // Remove last activity if more than 10
+    const activities = activityList.querySelectorAll('.activity-item');
+    if (activities.length > 10) {
+        activities[activities.length - 1].remove();
+    }
+}
+
+// Simulate real-time activities
+setInterval(function() {
+    const activities = [
+        { icon: 'heart', message: 'New vote received' },
+        { icon: 'money', message: 'Payment processed: ₦100' },
+        { icon: 'user', message: 'New user registered' },
+        { icon: 'share', message: 'Contest shared on social media' }
+    ];
+    
+    if (Math.random() < 0.3) { // 30% chance
+        const activity = activities[Math.floor(Math.random() * activities.length)];
+        addActivity(activity.icon, activity.message);
+    }
+}, 15000); // Every 15 seconds
+
+// Enhanced participant management
+let participants = [
+    { id: 1, name: 'DAVID Olaoye', category: 'Best Singer', votes: 47, status: 'active', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face' },
+    { id: 2, name: 'SARAH Johnson', category: 'Best Dancer', votes: 32, status: 'active', photo: 'https://images.unsplash.com/photo-1494790108755-2616b612b37c?w=50&h=50&fit=crop&crop=face' },
+    { id: 3, name: 'MICHAEL Brown', category: 'Best Actor', votes: 28, status: 'inactive', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face' },
+    { id: 4, name: 'EMMA Wilson', category: 'Best Poet', votes: 19, status: 'active', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face' },
+    { id: 5, name: 'JAMES Davis', category: 'Best Comedian', votes: 35, status: 'active', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop&crop=face' },
+    { id: 6, name: 'LISA Garcia', category: 'Best Artist', votes: 41, status: 'active', photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=50&h=50&fit=crop&crop=face' }
+];
+
+function renderParticipants() {
+    const tbody = document.getElementById('participantsList');
+    tbody.innerHTML = '';
+    
+    participants.forEach(participant => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td><img src="${participant.photo}" alt="${participant.name}" class="participant-avatar"></td>
+            <td><strong>${participant.name}</strong></td>
+            <td>${participant.category}</td>
+            <td><span class="badge" style="background: #f2545f; color: white;">${participant.votes} votes</span></td>
+            <td><span class="status-badge status-${participant.status}">${participant.status.charAt(0).toUpperCase() + participant.status.slice(1)}</span></td>
+            <td>
+                <button class="btn-action btn-edit" onclick="editParticipant(${participant.id})"><i class="fa fa-edit"></i></button>
+                <button class="btn-action btn-toggle" onclick="toggleParticipant(${participant.id})"><i class="fa fa-${participant.status === 'active' ? 'eye' : 'eye-slash'}"></i></button>
+                <button class="btn-action btn-delete" onclick="deleteParticipant(${participant.id})"><i class="fa fa-trash"></i></button>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+    
+    // Update total participants count
+    document.getElementById('totalParticipants').textContent = participants.length;
+}
+
+// Enhanced participant functions
+function editParticipant(id) {
+    const participant = participants.find(p => p.id === id);
+    if (participant) {
+        document.getElementById('participantName').value = participant.name;
+        document.getElementById('participantCategory').value = participant.category;
+        document.getElementById('participantPhoto').value = participant.photo;
+        document.querySelector('#participantModal .modal-title').textContent = 'Edit Participant';
+        $('#participantModal').modal('show');
+        
+        // Store the ID for updating
+        document.getElementById('participantForm').dataset.editId = id;
+    }
+}
+
+function saveParticipant() {
+    const form = document.getElementById('participantForm');
+    const editId = form.dataset.editId;
+    
+    if (form.checkValidity()) {
+        const participantData = {
+            name: document.getElementById('participantName').value,
+            category: document.getElementById('participantCategory').value,
+            photo: document.getElementById('participantPhoto').value || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face'
+        };
+        
+        if (editId) {
+            // Update existing participant
+            const participant = participants.find(p => p.id === parseInt(editId));
+            if (participant) {
+                Object.assign(participant, participantData);
+            }
+        } else {
+            // Add new participant
+            const newId = Math.max(...participants.map(p => p.id)) + 1;
+            participants.push({
+                id: newId,
+                votes: 0,
+                status: 'active',
+                ...participantData
+            });
+        }
+        
+        renderParticipants();
+        $('#participantModal').modal('hide');
+        form.reset();
+        delete form.dataset.editId;
+        
+        addActivity('user', editId ? 'Participant updated' : 'New participant added');
+    } else {
+        form.reportValidity();
+    }
+}
+
+function deleteParticipant(id) {
+    if (confirm('Are you sure you want to delete this participant? This will also remove all their votes.')) {
+        participants = participants.filter(p => p.id !== id);
+        renderParticipants();
+        addActivity('trash', 'Participant deleted');
+    }
+}
+
+function toggleParticipant(id) {
+    const participant = participants.find(p => p.id === id);
+    if (participant) {
+        participant.status = participant.status === 'active' ? 'inactive' : 'active';
+        renderParticipants();
+        addActivity('toggle-on', `Participant ${participant.status === 'active' ? 'activated' : 'deactivated'}`);
+    }
+}
+
+// Initialize participants
+renderParticipants();
